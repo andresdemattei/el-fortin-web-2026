@@ -1,0 +1,504 @@
+@font-face {
+  font-family: dm-sans;
+  src: url("assets/dm-sans-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: barlow-condensed;
+  src: url("assets/barlow-condensed-latin-700-normal.woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+body {
+  font:
+    16px/1.55 dm-sans,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 15px;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.22s;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+svg:not(.art) {
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: middle;
+  flex: none;
+  stroke-width: 1.7;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.05;
+  text-wrap: balance;
+}
+a:hover,
+button:hover {
+  opacity: 0.76;
+}
+[hidden] {
+  display: none !important;
+}
+.row,
+header,
+nav,
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.between,
+header {
+  justify-content: space-between;
+}
+.wrap,
+header {
+  width: min(88%, 1420px);
+  margin: auto;
+}
+nav {
+  gap: clamp(18px, 3vw, 55px);
+}
+nav,
+header .btn,
+.btn {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  padding: 15px 25px;
+  gap: 10px;
+  line-height: 1.4;
+}
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.section {
+  padding-block: clamp(60px, 7vw, 125px);
+}
+dialog {
+  color: var(--ink);
+  background: var(--bg);
+  border: 0;
+  padding: clamp(25px, 4vw, 50px);
+  width: min(92%, 540px);
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #13151099;
+  backdrop-filter: blur(5px);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog h2 {
+  font-size: 2.15rem !important;
+  padding-right: 20px;
+  margin-bottom: 24px;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  background: var(--bg);
+  border-radius: 100%;
+  z-index: 2;
+}
+label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #71685566;
+  padding: 12px;
+  color: inherit;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+textarea {
+  resize: vertical;
+}
+form,
+.stack {
+  display: grid;
+  gap: 18px;
+}
+.fine {
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.burger {
+  display: none;
+}
+footer {
+  padding: 25px 0;
+  font-size: 0.86rem;
+}
+.zoom {
+  overflow: hidden;
+}
+.zoom img {
+  transition: transform 0.6s;
+}
+.zoom:hover img {
+  transform: scale(1.04);
+}
+:focus-visible {
+  outline: 3px solid #3785ff;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 850px) {
+  .burger {
+    display: block;
+    padding: 6px;
+    font-size: 1.2rem;
+  }
+  header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    z-index: 9;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 0 14px 20px #0001;
+  }
+  header {
+    position: relative;
+    z-index: 8;
+  }
+  header nav.show {
+    display: flex;
+  }
+  .wrap,
+  header {
+    width: 90%;
+  }
+  .btn {
+    padding: 14px 18px;
+  }
+  footer .row {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  html {
+    transition: none !important;
+    scroll-behavior: auto !important;
+    animation: none !important;
+  }
+}
+:root {
+  --ink: #101922;
+  --bg: #faf9f5;
+  --gold: #ffbb20;
+}
+body {
+  background: var(--ink);
+  color: white;
+}
+header {
+  height: 90px;
+}
+.brand {
+  font: 900 1.6rem/0.9 dm-sans;
+  letter-spacing: -1px;
+  gap: 10px;
+}
+.brand small {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.23em;
+  margin-top: 7px;
+}
+.brand b {
+  width: 56px;
+  height: 56px;
+  border-radius: 100%;
+  background: url(assets/encabezado.jpg) 26.45% 55% / 1060%;
+}
+.call,
+.hero .kicker,
+#empresa .kicker,
+#contacto .kicker,
+em {
+  color: var(--gold);
+  font-style: normal;
+}
+.call {
+  font-weight: bold;
+  gap: 10px;
+}
+.hero {
+  background: url(assets/fortin.svg) center/cover;
+  min-height: min(51vw, 800px);
+  display: flex;
+  align-items: center;
+  padding: 76px 0;
+}
+h1,
+h2 {
+  font: 700 clamp(68px, 6.75vw, 118px)/0.96 barlow-condensed;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 24px 0;
+}
+i {
+  width: 38px;
+  height: 2px;
+  background: currentColor;
+}
+.hero p {
+  font-size: clamp(17px, 1.36vw, 22px);
+  max-width: 25em;
+  color: #eee;
+}
+.actions {
+  margin-top: 36px;
+}
+.btn {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+}
+.outline {
+  color: white;
+  border-color: #fff7;
+  background: #10192270;
+}
+.strip {
+  background: #182532;
+  border-top: 1px solid #ffffff30;
+}
+.strip .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 33px 0;
+}
+.strip a {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: clamp(17px, 1.4vw, 24px);
+  font-weight: bold;
+  align-items: center;
+  border-left: 1px solid #ffffff2e;
+}
+.strip a:first-child {
+  border: none;
+}
+.strip svg {
+  color: var(--gold);
+  font-size: 1.23em;
+}
+.section {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: 7%;
+  align-items: start;
+}
+.section p {
+  max-width: 560px;
+  margin-bottom: 22px;
+}
+main {
+  background: var(--bg);
+}
+.hero,
+.strip,
+#empresa {
+  color: white;
+}
+#servicios,
+#documentos {
+  color: var(--ink);
+}
+h2 {
+  font-size: clamp(42px, 4.1vw, 74px);
+}
+details {
+  border-top: 1px solid #aeb4b9;
+  padding: 20px 0;
+}
+summary {
+  font-size: 1.28rem;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+summary:after {
+  content: "+";
+  float: right;
+}
+details[open] summary:after {
+  content: "−";
+}
+details p {
+  margin-top: 10px;
+}
+.source,
+details button {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-weight: 700;
+}
+#empresa {
+  background: #172431;
+}
+.photos {
+  display: flex;
+  gap: 8px;
+  max-width: 650px;
+}
+.photos div {
+  width: 50%;
+  aspect-ratio: 1.54;
+  background: url(assets/nosotros.jpg) left top/343%;
+}
+.photos div + div {
+  background-position: left 50%;
+}
+#contacto .section {
+  align-items: center;
+}
+#contacto svg {
+  margin-right: 10px;
+  color: var(--gold);
+}
+footer {
+  border-top: 1px solid #fff4;
+  color: #c5cfd8;
+}
+@media (max-width: 1100px) {
+  .call {
+    display: none;
+  }
+  .hero {
+    background-position: 62% center;
+  }
+  .section {
+    gap: 4%;
+  }
+}
+@media (max-width: 850px) {
+  header {
+    height: 74px;
+  }
+  .hero {
+    min-height: 0;
+    padding: 52px 0 38vw;
+    background:
+      linear-gradient(#101922 35%, transparent 72%),
+      url(assets/fortin.svg) right bottom / 127% auto no-repeat #101922;
+  }
+  .section {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 76px);
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .strip .wrap {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 5px;
+  }
+  .strip a {
+    border: none;
+    justify-content: start;
+    gap: 8px;
+    font-size: 1rem;
+  }
+  .actions {
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .actions .btn {
+    font-size: 0.86rem;
+    padding: 13px;
+  }
+  .brand {
+    font-size: 1.34rem;
+  }
+  .brand b {
+    width: 46px;
+    height: 46px;
+  }
+  .hero .wrap {
+    padding-bottom: 5vw;
+  }
+}
+@media (max-width: 560px) {
+  .hero {
+    padding: 34px 0 61vw;
+    background:
+      linear-gradient(#101922 42%, transparent 68%),
+      url(assets/fortin.svg) right bottom/164% auto no-repeat #101922;
+  }
+}
